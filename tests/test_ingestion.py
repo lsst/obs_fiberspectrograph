@@ -39,7 +39,7 @@ class FiberSpectrographIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase)
 
 
 class FiberSpectrographBlueIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase):
-    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrograph"
+    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrographBlue"
     visits = None                       # we don't have a definition of visits
     ingestDatasetTypeName = "rawSpectrum"
 
@@ -51,14 +51,14 @@ class FiberSpectrographBlueIngestTestCase(IngestTestBase, lsst.utils.tests.TestC
 
         day_obs = 20261207
         seq_num = 1
-        self.dataIds = [dict(instrument="FiberSpec", exposure=100000 * day_obs + seq_num, detector=0)]
+        self.dataIds = [dict(instrument="FiberSpecBlue", exposure=100000 * day_obs + seq_num, detector=0)]
         self.filterLabel = FIBER_SPECTROGRAPH_FILTER_DEFINITIONS[0].makeFilterLabel()
 
         super().setUp()
 
 
 class FiberSpectrographRedIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase):
-    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrograph"
+    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrographRed"
     visits = None                       # we don't have a definition of visits
     ingestDatasetTypeName = "rawSpectrum"
 
@@ -70,7 +70,7 @@ class FiberSpectrographRedIngestTestCase(IngestTestBase, lsst.utils.tests.TestCa
 
         day_obs = 20261207
         seq_num = 1
-        self.dataIds = [dict(instrument="FiberSpec", exposure=100000 * day_obs + seq_num, detector=0)]
+        self.dataIds = [dict(instrument="FiberSpecRed", exposure=100000 * day_obs + seq_num, detector=0)]
         self.filterLabel = FIBER_SPECTROGRAPH_FILTER_DEFINITIONS[0].makeFilterLabel()
 
         super().setUp()

@@ -74,12 +74,9 @@ class FiberSpectrographTranslator(LsstBaseTranslator):
             `True` if the header is recognized by this class. `False`
             otherwise.
         """
-
         # TODO: DM-43041 need to be updated with new fiber spec
         return "INSTRUME" in header and header["INSTRUME"] in [
             "FiberSpectrograph.Broad",
-            "FiberSpectrograph.Blue",
-            "FiberSpectrograph.Red",
         ]
 
     @cache_translation
@@ -167,6 +164,38 @@ class FiberSpectrographTranslator(LsstBaseTranslator):
         return self.to_exposure_id()
 
 
+class FiberSpectrographTranslatorBlue(FiberSpectrographTranslator):
+    name = "FiberSpectrographBlue"
+    supported_instrument = "FiberSpecBlue"
+
+    @classmethod
+    def can_translate(cls, header, filename=None):
+        # TODO: DM-43041 need to be updated with new fiber spec
+        return "INSTRUME" in header and header["INSTRUME"] in [
+            "FiberSpectrograph.Blue",
+        ]
+
+    @cache_translation
+    def to_instrument(self):
+        return "FiberSpecBlue"
+
+
+class FiberSpectrographTranslatorRed(FiberSpectrographTranslator):
+    name = "FiberSpectrographRed"
+    supported_instrument = "FiberSpecRed"
+
+    @classmethod
+    def can_translate(cls, header, filename=None):
+        # TODO: DM-43041 need to be updated with new fiber spec
+        return "INSTRUME" in header and header["INSTRUME"] in [
+            "FiberSpectrograph.Red",
+        ]
+
+    @cache_translation
+    def to_instrument(self):
+        return "FiberSpecRed"
+
+
 def _register_translators() -> list[str]:
     """Ensure that the translators are loaded.
 
@@ -178,4 +207,8 @@ def _register_translators() -> list[str]:
     translators : `list` [ `str` ]
         The names of the translators provided by this package.
     """
-    return [FiberSpectrographTranslator.name]
+    return [
+        FiberSpectrographTranslator.name,
+        FiberSpectrographTranslatorBlue.name,
+        FiberSpectrographTranslatorRed.name,
+    ]

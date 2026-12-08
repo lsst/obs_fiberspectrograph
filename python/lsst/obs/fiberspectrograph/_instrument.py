@@ -19,7 +19,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-__all__ = ("FiberSpectrograph", )
+__all__ = ("FiberSpectrograph", "FiberSpectrographBlue", "FiberSpectrographRed")
 
 import lsst.obs.base.yamlCamera as yamlCamera
 from lsst.obs.base import VisitSystem
@@ -74,3 +74,11 @@ class FiberSpectrograph(LsstCam):
             full_name=camGeomDetector.getName(),
             purpose=str(camGeomDetector.getType()).split(".")[-1]
         )
+
+
+class FiberSpectrographRed(FiberSpectrograph):
+    instrument = "FiberSpecRed"
+
+
+class FiberSpectrographBlue(FiberSpectrograph):
+    instrument = "FiberSpecBlue"

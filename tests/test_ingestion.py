@@ -18,6 +18,7 @@ from lsst.obs.fiberspectrograph.filters import FIBER_SPECTROGRAPH_FILTER_DEFINIT
 testDataDirectory = os.path.join(os.path.dirname(__file__), "data")
 
 
+# These use the IngestTestBase, so split into different test cases.
 class FiberSpectrographIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase):
     instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrograph"
     visits = None                       # we don't have a definition of visits
@@ -32,6 +33,44 @@ class FiberSpectrographIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase)
         day_obs = 20240109
         seq_num = 4
         self.dataIds = [dict(instrument="FiberSpec", exposure=100000 * day_obs + seq_num, detector=0)]
+        self.filterLabel = FIBER_SPECTROGRAPH_FILTER_DEFINITIONS[0].makeFilterLabel()
+
+        super().setUp()
+
+
+class FiberSpectrographBlueIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase):
+    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrographBlue"
+    visits = None                       # we don't have a definition of visits
+    ingestDatasetTypeName = "rawSpectrum"
+
+    def setUp(self):
+        self.ingestdir = os.path.dirname(__file__)
+        self.instrument = FiberSpectrograph()
+        self.file = os.path.join(testDataDirectory,
+                                 "FiberSpectrograph:Blue_fiberSpecBlue_2026-12-07T21:09:16.617.fits")
+
+        day_obs = 20261207
+        seq_num = 1
+        self.dataIds = [dict(instrument="FiberSpecBlue", exposure=100000 * day_obs + seq_num, detector=0)]
+        self.filterLabel = FIBER_SPECTROGRAPH_FILTER_DEFINITIONS[0].makeFilterLabel()
+
+        super().setUp()
+
+
+class FiberSpectrographRedIngestTestCase(IngestTestBase, lsst.utils.tests.TestCase):
+    instrumentClassName = "lsst.obs.fiberspectrograph.FiberSpectrographRed"
+    visits = None                       # we don't have a definition of visits
+    ingestDatasetTypeName = "rawSpectrum"
+
+    def setUp(self):
+        self.ingestdir = os.path.dirname(__file__)
+        self.instrument = FiberSpectrograph()
+        self.file = os.path.join(testDataDirectory,
+                                 "FiberSpectrograph:Red_fiberSpecRed_2026-12-07T21:09:16.614.fits")
+
+        day_obs = 20261207
+        seq_num = 1
+        self.dataIds = [dict(instrument="FiberSpecRed", exposure=100000 * day_obs + seq_num, detector=0)]
         self.filterLabel = FIBER_SPECTROGRAPH_FILTER_DEFINITIONS[0].makeFilterLabel()
 
         super().setUp()
